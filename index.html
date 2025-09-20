@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Rumora – Eliminación de cuenta</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --black:#000;
+      --white:#fff;
+      --text:#0a0a0a;
+      --muted:#6b7280;
+      --hero-img: url('https://images.pexels.com/photos/10137741/pexels-photo-10137741.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+      --maxw: 1100px;
+      --glass-bg: rgba(0,0,0,.55);
+      --glass-border: rgba(255,255,255,.08);
+      --appbar-h: 64px;   /* altura appbar */
+      --topbar-h: 56px;   /* altura barra negra */
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:#ffffff;color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+
+    /* Empuja el contenido para no quedar debajo de las barras fijas */
+    main { padding-top: calc(var(--appbar-h) + var(--topbar-h)); }
+
+    .container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 16px}
+
+    /* ===== TOP FIJO ===== */
+    .appbar{
+      position:fixed;left:0;top:0;right:0;z-index:100;
+      background:#fff;border-bottom:1px solid #eaeaea;height: var(--appbar-h);
+    }
+    .appbar-inner{
+      height:100%;display:grid;grid-template-columns:40px 1fr 40px;align-items:center;
+    }
+    .brand{justify-self:center;font-weight:800;font-size:20px;letter-spacing:.2px;color:#000}
+
+    /* >>> Barra negra sólida, sin blur ni bordes <<< */
+    .topbar{
+      position:fixed;left:0;right:0;top:var(--appbar-h);z-index:99;
+      background:#000;                 /* negro sólido */
+      height: var(--topbar-h);
+      display:flex;align-items:center;
+      /* quitado: border-top/bottom y backdrop-filter */
+    }
+    .topbar-inner{
+      width:100%;max-width:var(--maxw);margin:0 auto;
+      padding:0 16px;display:flex;align-items:center;gap:12px;color:#fff;
+    }
+
+    /* Logo redondo y como ENLACE */
+    .logo-link{display:inline-flex;align-items:center}
+    .logo{width:40px;height:40px;object-fit:cover;border-radius:50%}
+
+    .title{font-weight:800;letter-spacing:.2px}
+    .spacer{flex:1}
+
+    /* ===== HERO ===== */
+    .hero{
+      position:relative;min-height:34vh;display:grid;place-items:center;
+      background-image:var(--hero-img);background-size:cover;background-position:center;isolation:isolate;
+    }
+    .hero::before{
+      content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.55));z-index:0;
+    }
+    .hero h1{
+      position:relative;z-index:1;color:#fff;text-align:center;
+      font-size: clamp(28px, 5vw, 44px);font-weight:800;line-height:1.1;margin:0 16px;
+      text-shadow: 0 6px 24px rgba(0,0,0,.35);
+    }
+
+    /* ===== CONTENT ===== (todo plano sobre blanco) */
+    .section{padding:24px 0}
+    .kicker{color:var(--muted);font-size:14px;margin-bottom:6px}
+    h2{margin:6px 0 12px 0;font-size:22px}
+    .steps{padding-left:18px;margin:0}
+    .steps li{margin:10px 0 10px 6px}
+
+    .footer{padding:24px 0 40px;color:#6b7280;text-align:center;font-size:13px}
+
+    @media (max-width:640px){
+      .title{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <!-- AppBar blanco, fijo -->
+  <header class="appbar">
+    <div class="container appbar-inner">
+      <div></div>
+      <div class="brand">Rumora</div>
+      <div></div>
+    </div>
+  </header>
+
+  <!-- Barra negra sólida, fija -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="logo-link" href="" aria-label="Inicio">
+        <img class="logo" src="https://Rumoraoficial.b-cdn.net/tests%20prueba%2C%20temporal%20antes%20de%20systeme%20io/LogoRumoraOficial15.jpg" alt="Logo Rumora">
+      </a>
+      <div class="title">Rumora</div>
+      <div class="spacer"></div>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero" role="img" aria-label="Imagen temática de seguridad y privacidad">
+      <h1>RUMORA ELIMINACION DE CUENTA</h1>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="kicker">Guía rápida</div>
+        <h2>¿Cómo eliminar tu cuenta?</h2>
+        <ol class="steps">
+          <li>Entra a la aplicación <strong>Rumora</strong>.</li>
+          <li>Toca el ícono de la <strong>tuerca de ajustes</strong> (arriba).</li>
+          <li>Entra a <strong>Mi perfil</strong>.</li>
+          <li>Después, ve a <strong>Editar</strong>.</li>
+          <li>Desliza hasta abajo y pulsa el botón rojo <strong>“Eliminar cuenta”</strong>.</li>
+          <li>Confirma la acción. <em>Este proceso es irreversible.</em></li>
+        </ol>
+
+        <p style="margin-top:16px;color:#4b5563">
+          ¿No puedes acceder a la app? Escríbenos desde tu correo registrado a
+          <a href="mailto:rumorasoporte@gmail.com">rumorasoporte@gmail.com</a> con el asunto
+          <em>“Eliminar cuenta – Rumora”</em>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © <span id="y"></span> Rumora. •
+    <a href="#" style="color:inherit;text-decoration:underline">Política de privacidad</a> •
+    <a href="#" style="color:inherit;text-decoration:underline">Términos</a> •
+    <a href="#" style="color:inherit;text-decoration:underline">Contacto</a>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
